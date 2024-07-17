@@ -6,40 +6,40 @@
 
 ### MPD
 
-CREATE TABLE roles (
-	id SERIAL,
-	contact_role_code VARCHAR(5) NOT NULL UNIQUE,
-	contact_role_name VARCHAR(100) NOT NULL UNIQUE,
+CREATE TABLE roles (<br>
+	id SERIAL,<br>
+	contact_role_code VARCHAR(5) NOT NULL UNIQUE,<br>
+	contact_role_name VARCHAR(100) NOT NULL UNIQUE,<br>
 		CONSTRAINT pk_role_id
-			PRIMARY KEY(id)
-);
+			PRIMARY KEY(id)<br>
+);<br>
 
-CREATE TABLE customers (
-	id SERIAL,
-    customer_number INTEGER NOT NULL UNIQUE,
-    customer_name VARCHAR(100) NOT NULL UNIQUE,
-    first_name VARCHAR(100) NOT NULL,
-    last_name VARCHAR(100) NOT NULL,
-    email VARCHAR(255) NOT NULL UNIQUE,
-    api_key VARCHAR(64) NOT NULL UNIQUE,
-    consent BOOLEAN,
-    role_id INTEGER,
+CREATE TABLE customers (<br>
+	id SERIAL,<br>
+    customer_number INTEGER NOT NULL UNIQUE,<br>
+    customer_name VARCHAR(100) NOT NULL UNIQUE,<br>
+    first_name VARCHAR(100) NOT NULL,<br>
+    last_name VARCHAR(100) NOT NULL,<br>
+    email VARCHAR(255) NOT NULL UNIQUE,<br>
+    api_key VARCHAR(64) NOT NULL UNIQUE,<br>
+    consent BOOLEAN,<br>
+    role_id INTEGER,<br>
 	    CONSTRAINT pk_customer_id
-			PRIMARY KEY(id),
+			PRIMARY KEY(id),<br>
 			CONSTRAINT fk_roles_id
             FOREIGN KEY(role_id)
-            REFERENCES roles(id)
+            REFERENCES roles(id)<br>
 );
 
 
-CREATE TABLE subscriptions (
-	id SERIAL,
-	subscription_code VARCHAR NOT NULL UNIQUE,
-	subscription_name VARCHAR(100) NOT NULL UNIQUE,
-	description VARCHAR(1000) NOT NULL,
-	free_subscription BOOLEAN,
-	duration_in_months INTEGER NOT NULL,
-	maximum_stored_files INTEGER NOT NULL,
+CREATE TABLE subscriptions (<br>
+	id SERIAL,<br>
+	subscription_code VARCHAR NOT NULL UNIQUE,<br>
+	subscription_name VARCHAR(100) NOT NULL UNIQUE,<br>
+	description VARCHAR(1000) NOT NULL,<br>
+	free_subscription BOOLEAN,<br>
+	duration_in_months INTEGER NOT NULL,<br>
+	maximum_stored_files INTEGER NOT NULL,<br>
 		CONSTRAINT pk_subscription_id
-			PRIMARY KEY(id)
-);
+			PRIMARY KEY(id)<br>
+);<br>
